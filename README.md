@@ -60,10 +60,10 @@ Windows (PowerShell)
 powershell -c "irm https://astral.sh/uv/install.ps1 | iex"
 
 Verify Installation
-uv --version
+**uv --version**
 
 2️⃣ Create a Virtual Environment
-uv venv
+**uv venv**
 
 
 Creates:
@@ -85,38 +85,39 @@ Windows
 💡 You usually don’t need to activate manually if using uv run.
 
 3️⃣ Install Packages (pip Replacement)
-uv pip install numpy pandas
+**uv pip install numpy pandas**
 
 
 Install from file:
 
-uv pip install -r requirements.txt
+**uv pip install -r requirements.txt**
 
 
 Editable install:
 
-uv pip install -e .
+**uv pip install -e .**
 
 4️⃣ Freeze Dependencies
-uv pip freeze
+**uv pip freeze**
 
 
 Save to file:
 
-uv pip freeze > requirements.txt
+**uv pip freeze > requirements.txt**
 
 5️⃣ Lock Dependencies (IMPORTANT)
 Compile Lockfile
-uv pip compile requirements.in -o requirements.lock
+**uv pip compile requirements.in -o requirements.lock**
 
 Install Exactly from Lockfile
-uv pip sync requirements.lock
+**uv pip sync requirements.lock**
 
 
 🔑 Guarantees same dependency versions everywhere.
 
 6️⃣ One-Command Project Setup (Best Feature)
-uv sync
+uv sync creates (or updates) the virtual environment so it exactly matches the dependency spec and lockfile.
+**uv sync**
 
 
 What it does:
@@ -131,17 +132,17 @@ Uses lockfile if present
 
 Equivalent to:
 
-venv + pip install + dependency resolution
+**venv + pip install + dependency resolution**
 
 7️⃣ Run Python Without Activating venv 🔥
-uv run python app.py
+**uv run python app.py**
 
 
 Run tools/scripts:
-
+**
 uv run pytest
 uv run django-admin startproject mysite
-
+**
 
 Benefits:
 
@@ -150,10 +151,11 @@ Auto-uses .venv
 Prevents global package pollution
 
 8️⃣ Create a New Project
+**
 uv init my_project
 cd my_project
 uv sync
-
+**
 
 Creates:
 
@@ -164,42 +166,42 @@ pyproject.toml
 
 Add:
 
-uv add fastapi
+**uv add fastapi**
 
 
 Remove:
 
-uv remove fastapi
+**uv remove fastapi**
 
 
 Apply changes:
 
-uv sync
+**uv sync**
 
 🔟 Python Version Management
 
 Create venv with specific Python:
 
-uv venv --python 3.11
+**uv venv --python 3.11**
 
 
 Check Python version:
 
-uv run python --version
+**uv run python --version**
 
 1️⃣1️⃣ Upgrade Dependencies
 
 Upgrade all:
 
-uv pip compile --upgrade requirements.in
+**uv pip compile --upgrade requirements.in**
 
 
 Upgrade a single package:
 
-uv pip compile --upgrade-package torch
+**uv pip compile --upgrade-package torch**
 
 1️⃣2️⃣ Clear Cache (Rarely Needed)
-uv cache clean
+**uv cache clean**
 
 1️⃣3️⃣ pip vs uv
 Feature	pip	uv
@@ -218,13 +220,13 @@ project/
 
 1️⃣5️⃣ How Professionals Use uv
 RAG / ML / Backend
-uv init rag_project
+**uv init rag_project
 uv add torch sentence-transformers faiss-cpu
-uv run python ingest.py
+uv run python ingest.py**
 
 Django / FastAPI
-uv add django djangorestframework
-uv run django-admin startproject app
+**uv add django djangorestframework
+uv run django-admin startproject app**
 
 1️⃣6️⃣ Common Mistakes (Avoid These)
 
