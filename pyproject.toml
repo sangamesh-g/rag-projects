@@ -11,6 +11,9 @@ dependencies = [
     "langchain-community>=0.4.1",
     "langchain-ollama>=1.1.0",
     "numpy>=2.4.6",
+    "pandas>=3.0.3",
+    "pdfplumber>=0.11.9",
+    "pymupdf>=1.27.2.3",
     "python-magic-bin>=0.4.14",
     "unstructured[md]>=0.22.29",
 ]
