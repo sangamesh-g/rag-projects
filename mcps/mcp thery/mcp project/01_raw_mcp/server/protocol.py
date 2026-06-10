@@ -12,6 +12,17 @@
   }
 }'''
 
+'''
+Official JSON-RPC codes:
+
+-32700 Parse error
+-32600 Invalid Request
+-32601 Method not found
+-32602 Invalid params
+-32603 Internal error
+-32000 to -32099 Server error (reserved for implementation-defined server-errors)
+'''
+
 # =================================================================
 #       JSON-RPC Helpers
 # ================================================================
@@ -54,11 +65,23 @@ resource_registry = ResourceRegistry()
 
 class MCPDispatcher:
 
+    def __init__(self):
+        self.tools_registry = ToolRegistry()
+        self.resource_registry = ResourceRegistry()
+
     def handle_request(
         self,
         request: dict
     ):
 
+        if request.get("jsonrpc") != "2.0":
+
+            return error_response(
+                request_id,
+                -32600,
+                "Invalid Request"
+            )
+        
         request_id = request.get("id")
         method = request.get("method")
         params = request.get("params", {})
