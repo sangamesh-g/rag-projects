@@ -46,23 +46,23 @@ class ToolRegistry:
     
 registry = ToolRegistry()
 
-print("Available tools:", registry.list_tools())
-print(registry.execute(
-    "create_note",
-    {
-        "title": "My Note",
-        "content": "This is the content of my note."
-    }
-))
+# print("Available tools:", registry.list_tools())
+# print(registry.execute(
+#     "create_note",
+#     {
+#         "title": "My Note",
+#         "content": "This is the content of my note."
+#     }
+# ))
 
-print("create_note tool executed successfully.")
+# print("create_note tool executed successfully.")
 
-print(registry.execute(
-    "delete_note",
-    {
-        "note_id": "64df0ca2-3621-499b-a42a-6ed0a66eacca"
-    }
+# print(registry.execute(
+#     "delete_note",
+#     {
+#         "note_id": "64df0ca2-3621-499b-a42a-6ed0a66eacca"
+#     }
 
-))
+# ))
 
-print("delete_note tool executed successfully.")
+# print("delete_note tool executed successfully.")

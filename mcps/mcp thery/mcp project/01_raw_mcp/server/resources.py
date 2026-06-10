@@ -79,11 +79,17 @@ class ResourceRegistry:
     
 registry = ResourceRegistry()
 
-print(
-    registry.list_resources()
-)
-print(
-    registry.read(
-        "resource://notes/all"
-    )
-)
+# print(
+#     registry.list_resources()
+# )
+# print(
+#     registry.read(
+#         "resource://notes/all"
+#     )
+# )
+# print("---")
+# print(
+#     registry.read(
+#         "resource://notes/f9dea53b-a9fc-4cf1-87a1-10e23aff753a"
+#     )
+# )
