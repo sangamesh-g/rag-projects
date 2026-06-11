@@ -15,7 +15,7 @@ class StdioClientTransport:
         server_path: str
     ):
         self.process = subprocess.Popen(
-            ["python", server_path],
+            ["d:\\RAG applications\\.venv\\Scripts\\python.exe", server_path],
             stdin=subprocess.PIPE,
             stdout=subprocess.PIPE,
             stderr=subprocess.PIPE,
@@ -53,5 +53,4 @@ class StdioClientTransport:
         return json.loads(line)
     
 
-transport = StdioClientTransport("01_raw_mcp\server\server.py")
 

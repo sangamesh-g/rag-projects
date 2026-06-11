@@ -14,7 +14,15 @@ transport.send_response()
 stdout
 '''
 
-from protocol import MCPProtocol
+import sys
+
+print(
+    "SERVER PYTHON:",
+    sys.executable,
+    file=sys.stderr
+)
+#if any error occurs then then the process(client) gets message from stderr.if no error then stdout
+from protocol import MCPDispatcher
 from transport import StdioTransport
 
 
@@ -22,7 +30,7 @@ class MCPServer:
 
     def __init__(self):
 
-        self.protocol = MCPProtocol()
+        self.protocol = MCPDispatcher()
 
         self.transport = StdioTransport()
 
@@ -55,3 +63,8 @@ if __name__ == "__main__":
     server = MCPServer()
 
     server.run()
+'''
+So if the server is still running, stderr output is usually sitting in the pipe and not shown. Also, normal print() goes to stdout unless you explicitly use file=sys.stderr.
+
+In short: it was not “communicating to stderr only.” It was the opposite problem initially: stray stdout prints broke the JSON stream. After that, stderr output still did not appear because the client is not continuously draining or forwarding it.
+'''

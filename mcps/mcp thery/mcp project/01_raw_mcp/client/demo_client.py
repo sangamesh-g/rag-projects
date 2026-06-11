@@ -1,7 +1,7 @@
 from client import MCPClient
 
 client = MCPClient(
-    "../server/server.py"
+    "D:\\RAG applications\\mcps\\mcp thery\\mcp project\\01_raw_mcp\\server\\server.py"
 )
 
 print(

@@ -19,5 +19,19 @@
     "content": "This is the content of my note.",
     "created_at": "2026-06-10T17:04:03.581668",
     "updated_at": "2026-06-10T17:04:03.581668"
+  },
+  {
+    "id": "c3916087-5e73-48f1-bcc4-28322a48f0df",
+    "title": "MCP",
+    "content": "This is a note created via MCP!",
+    "created_at": "2026-06-11T09:38:07.804175",
+    "updated_at": "2026-06-11T09:38:07.804175"
+  },
+  {
+    "id": "8c81a384-4254-45e5-a9df-733f9fcb0e87",
+    "title": "MCP",
+    "content": "This is a note created via MCP!",
+    "created_at": "2026-06-11T09:38:22.550481",
+    "updated_at": "2026-06-11T09:38:22.550481"
   }
 ]
