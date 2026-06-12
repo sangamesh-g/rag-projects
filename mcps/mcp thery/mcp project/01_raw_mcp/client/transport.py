@@ -36,6 +36,7 @@ class StdioClientTransport:
         self,
         message: dict
     ):
+        ## here from stdout,it accepts only json.it is the reason throwing error.
         payload = json.dumps(message)
 
         self.process.stdin.write(

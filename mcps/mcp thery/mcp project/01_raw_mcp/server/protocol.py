@@ -11,7 +11,11 @@
     }
   }
 }'''
+'''
+So if the server is still running, stderr output is usually sitting in the pipe and not shown. Also, normal print() goes to stdout unless you explicitly use file=sys.stderr.
 
+In short: it was not “communicating to stderr only.” It was the opposite problem initially: stray stdout prints broke the JSON stream. After that, stderr output still did not appear because the client is not continuously draining or forwarding it.
+'''
 '''
 Official JSON-RPC codes:
 
@@ -210,21 +214,22 @@ class MCPDispatcher:
             result
         )
     
-
+import sys
 dispatcher = MCPDispatcher()
 # print("MCP Dispatcher initialized successfully.")
-# print("Initialization response:\n", dispatcher.handle_request(
-#     {
-#         "jsonrpc": "2.0",
-#         "id": 1,
-#         "method": "initialize"
-#     }
-# ))
-# print("tool list:\n",dispatcher.handle_request(
-#     {
-#         "jsonrpc": "2.0",
-#         "id": 2,
-#         "method": "tools/list"
-#     }
-#     )
-# )
+print("stderr:\n",dispatcher.handle_request(
+    {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "initialize"
+    }
+),"\n",file=sys.stderr
+)
+print(dispatcher.handle_request(
+    {
+        "jsonrpc": "2.0",
+        "id": 2,
+        "method": "tools/list"
+    }
+    ),"\n",file=sys.stderr
+)
