@@ -56,6 +56,7 @@ class MCPServer:
 
             else:
                 response = self.protocol.handle_request(request)
+            print("Response:",response["id"],"\n", response, file=sys.stderr)
             self.transport.send_response(response)
 
 if __name__ == "__main__":

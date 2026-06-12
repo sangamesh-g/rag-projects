@@ -61,5 +61,26 @@
     "content": "This is a note created via MCP!",
     "created_at": "2026-06-12T15:46:50.619122",
     "updated_at": "2026-06-12T15:46:50.619122"
+  },
+  {
+    "id": "005e5fe6-6d66-4468-b3fa-3f52158000b1",
+    "title": "MCP",
+    "content": "This is a note created via MCP!",
+    "created_at": "2026-06-12T15:53:37.092034",
+    "updated_at": "2026-06-12T15:53:37.092034"
+  },
+  {
+    "id": "53a0d0b5-06e9-4c85-a131-30ec1e359590",
+    "title": "MCP",
+    "content": "This is a note created via MCP!",
+    "created_at": "2026-06-12T15:53:58.484470",
+    "updated_at": "2026-06-12T15:53:58.484470"
+  },
+  {
+    "id": "2c447637-6b97-4038-b1fd-3fc013693141",
+    "title": "MCP",
+    "content": "This is a note created via MCP!",
+    "created_at": "2026-06-12T15:59:18.277601",
+    "updated_at": "2026-06-12T15:59:18.277601"
   }
 ]

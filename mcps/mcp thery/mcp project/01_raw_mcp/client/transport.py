@@ -21,6 +21,11 @@ class StdioClientTransport:
             stderr=subprocess.PIPE,
             text=True
         )
+        threading.Thread(
+            target=_stderr_reader,
+            args=(self.process.stderr,),
+            daemon=True
+        ).start()
         import time
 
         time.sleep(1)
@@ -55,3 +60,8 @@ class StdioClientTransport:
     
 
 
+import threading
+
+def _stderr_reader(pipe):
+    for line in iter(pipe.readline, ''):
+        print("[SERVER STDERR]", line, end='')

@@ -214,22 +214,22 @@ class MCPDispatcher:
             result
         )
     
-import sys
-dispatcher = MCPDispatcher()
-# print("MCP Dispatcher initialized successfully.")
-print("stderr:\n",dispatcher.handle_request(
-    {
-        "jsonrpc": "2.0",
-        "id": 1,
-        "method": "initialize"
-    }
-),"\n",file=sys.stderr
-)
-print(dispatcher.handle_request(
-    {
-        "jsonrpc": "2.0",
-        "id": 2,
-        "method": "tools/list"
-    }
-    ),"\n",file=sys.stderr
-)
+# import sys
+# dispatcher = MCPDispatcher()
+# # print("MCP Dispatcher initialized successfully.")
+# print("stderr:\n",dispatcher.handle_request(
+#     {
+#         "jsonrpc": "2.0",
+#         "id": 1,
+#         "method": "initialize"
+#     }
+# ),"\n",file=sys.stderr
+# )
+# print(dispatcher.handle_request(
+#     {
+#         "jsonrpc": "2.0",
+#         "id": 2,
+#         "method": "tools/list"
+#     }
+#     ),"\n",file=sys.stderr
+# )
