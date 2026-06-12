@@ -1,6 +1,15 @@
 from mcp.server import Server
 from mcp.server.stdio import stdio_server
-
+from mcp import types
+from tools import (
+    create_note,
+    get_note,
+    search_notes,
+    update_note,
+    delete_note,
+    list_notes,
+)
+from resources import *
 server = Server(
     name="notes-server",
     version="1.0.0"
@@ -26,14 +35,14 @@ No dispatcher object
 No registry object
 '''
 
-from mcp import types
-
+# 1. list_tools
 @server.list_tools()
-async def list_tools():
+async def list_tools_handler():
+
     return [
         types.Tool(
             name="create_note",
-            description="Create a new note with a title and content.",
+            description="Create a new note",
             inputSchema={
                 "type": "object",
                 "properties": {
@@ -43,9 +52,10 @@ async def list_tools():
                 "required": ["title", "content"]
             }
         ),
+
         types.Tool(
             name="get_note",
-            description="Get note by id",
+            description="Get a note by id",
             inputSchema={
                 "type": "object",
                 "properties": {
@@ -53,5 +63,123 @@ async def list_tools():
                 },
                 "required": ["note_id"]
             }
+        ),
+
+        types.Tool(
+            name="search_notes",
+            description="Search notes",
+            inputSchema={
+                "type": "object",
+                "properties": {
+                    "query": {"type": "string"}
+                },
+                "required": ["query"]
+            }
+        ),
+
+        types.Tool(
+            name="update_note",
+            description="Update a note",
+            inputSchema={
+                "type": "object",
+                "properties": {
+                    "note_id": {"type": "string"},
+                    "title": {"type": "string"},
+                    "content": {"type": "string"}
+                },
+                "required": ["note_id"]
+            }
+        ),
+
+        types.Tool(
+            name="delete_note",
+            description="Delete a note",
+            inputSchema={
+                "type": "object",
+                "properties": {
+                    "note_id": {"type": "string"}
+                },
+                "required": ["note_id"]
+            }
+        ),
+
+        types.Tool(
+            name="list_notes",
+            description="List all notes",
+            inputSchema={
+                "type": "object",
+                "properties": {}
+            }
         )
     ]
+
+#2. call_tool
+@server.call_tool()
+async def call_tool_handler(name: str, arguments: dict):
+
+    if name == "create_note":
+        return create_note(
+            arguments["title"],
+            arguments["content"]
+        )
+
+    if name == "get_note":
+        return get_note(
+            arguments["note_id"]
+        )
+
+    if name == "search_notes":
+        return search_notes(
+            arguments["query"]
+        )
+
+    if name == "update_note":
+        return update_note(
+            arguments["note_id"],
+            arguments.get("title"),
+            arguments.get("content")
+        )
+
+    if name == "delete_note":
+        return delete_note(
+            arguments["note_id"]
+        )
+
+    if name == "list_notes":
+        return list_notes()
+
+    raise ValueError(
+        f"Unknown tool: {name}"
+    )
+
+# 3. list_resources
+@server.list_resources()
+async def list_resources_handler():
+
+    return [
+        types.Resource(
+            uri="resource://notes/all",
+            name="All Notes",
+            description="Returns all notes",
+            mimeType="application/json"
+        )
+    ]
+
+# 4. read_resource
+@server.read_resource()
+async def read_resource_handler(uri: str):
+
+    if uri == "resource://notes/all":
+        return read_all_notes()
+
+    if uri.startswith("resource://notes/"):
+
+        note_id = uri.removeprefix(
+            "resource://notes/"
+        )
+
+        return read_note(note_id)
+
+    raise ValueError(
+        f"Unknown resource: {uri}"
+    )

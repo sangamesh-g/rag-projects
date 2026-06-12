@@ -18,7 +18,7 @@ class StdioClientTransport:
             ["d:\\RAG applications\\.venv\\Scripts\\python.exe", server_path],
             stdin=subprocess.PIPE,
             stdout=subprocess.PIPE,
-            stderr=subprocess.PIPE,
+            stderr=subprocess.PIPE,# if redirect stderr to subprocess.STDOUT thn we can see all errors in console
             text=True
         )
         threading.Thread(
@@ -27,7 +27,6 @@ class StdioClientTransport:
             daemon=True
         ).start()
         import time
-
         time.sleep(1)
 
         print("Poll:", self.process.poll())
