@@ -183,3 +183,24 @@ async def read_resource_handler(uri: str):
     raise ValueError(
         f"Unknown resource: {uri}"
     )
+
+async def main():
+
+    async with stdio_server() as (
+        read_stream,
+        write_stream
+    ):# as=>"Take whatever value the context manager gives me and bind it to these variable(s)."
+        '''
+        async with stdio_server() as streams:
+            read_stream, write_stream = streams
+            ...
+        '''
+        await server.run(
+            read_stream,
+            write_stream,
+            server.create_initialization_options()
+        )# read,handle,respond loop
+
+import anyio
+if __name__ == "__main__":
+    anyio.run(main)
