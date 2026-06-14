@@ -1,4 +1,4 @@
-from langchain_openai import ChatOpenAI
+from langchain_ollama import ChatOllama
 
 from langgraph.prebuilt import create_react_agent
 
@@ -17,9 +17,9 @@ class NotesAgent:
 
         tools = await self.mcp_client.get_langchain_tools()
 
-        llm = ChatOpenAI(
-            model="gpt-4o-mini",
-            temperature=0
+        llm = ChatOllama(
+            model="qwen2.5:3b",
+            temperature=0.7
         )
 
         self.agent = create_react_agent(
