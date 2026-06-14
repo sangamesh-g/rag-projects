@@ -12,6 +12,12 @@ from tools import (
     delete_note,
     list_notes,
 )
+
+from prompts import (
+    list_prompts,
+    get_prompt
+)
+
 from resources import *
 server = Server(
     name="notes-server",
@@ -119,7 +125,8 @@ async def list_tools_handler():
 #2. call_tool
 @server.call_tool()
 async def call_tool_handler(name: str, arguments: dict):
-
+# if too many tools,then use a dict with function name as key and  function callable as value
+# another funtion gets the function callable and return it.
     if name == "create_note":
         return create_note(
             arguments["title"],
@@ -203,6 +210,24 @@ async def read_resource_handler(uri: str):
 
     raise ValueError(
         f"Unknown resource: {uri_str}"
+    )
+
+# 5. list_prompts
+@server.list_prompts()
+async def handle_list_prompts():
+
+    return await list_prompts()
+
+# 6. get_prompt
+@server.get_prompt()
+async def handle_get_prompt(
+    name: str,
+    arguments: dict | None
+):
+
+    return await get_prompt(
+        name=name,
+        arguments=arguments
     )
 
 async def main():
