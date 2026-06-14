@@ -30,7 +30,8 @@ async def main():
             query
         )
 
-        print(f"\nAgent: {response}\n")
+        # print(f"\nAgent: {response}\n")
+        print(f"\nAgent: {response['messages'][-1].content}\n")
 
 
 if __name__ == "__main__":
