@@ -1,4 +1,7 @@
+import json
+
 from mcp.server import Server
+from mcp.server.lowlevel.helper_types import ReadResourceContents
 from mcp.server.stdio import stdio_server
 from mcp import types
 from tools import (
@@ -169,19 +172,37 @@ async def list_resources_handler():
 @server.read_resource()
 async def read_resource_handler(uri: str):
 
-    if uri == "resource://notes/all":
-        return read_all_notes()
+    uri_str = str(uri)
 
-    if uri.startswith("resource://notes/"):
+    if uri_str == "resource://notes/all":
+        return [
+            ReadResourceContents(
+                content=json.dumps(
+                    read_all_notes(),
+                    indent=2
+                ),
+                mime_type="application/json",
+            )
+        ]
 
-        note_id = uri.removeprefix(
+    if uri_str.startswith("resource://notes/"):
+
+        note_id = uri_str.removeprefix(
             "resource://notes/"
         )
 
-        return read_note(note_id)
+        return [
+            ReadResourceContents(
+                content=json.dumps(
+                    read_note(note_id),
+                    indent=2
+                ),
+                mime_type="application/json",
+            )
+        ]
 
     raise ValueError(
-        f"Unknown resource: {uri}"
+        f"Unknown resource: {uri_str}"
     )
 
 async def main():

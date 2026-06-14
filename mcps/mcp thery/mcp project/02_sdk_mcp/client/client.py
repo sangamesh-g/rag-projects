@@ -79,5 +79,5 @@ class NotesClient:
     ):
 
         return await self.session.read_resource(
-            uri
+            str(uri)
         )

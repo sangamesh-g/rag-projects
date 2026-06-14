@@ -41,14 +41,16 @@ def get_note(
     return note.model_dump(mode="json")
 
 
-def list_notes() -> list[dict]:
+def list_notes() -> dict[str, list[dict]]:
 
     notes = storage.list_notes()
 
-    return [
-        note.model_dump(mode="json")
-        for note in notes
-    ]
+    return {
+        "notes": [
+            note.model_dump(mode="json")
+            for note in notes
+        ]
+    }
 
 
 def update_note(
@@ -90,11 +92,13 @@ def delete_note(
 
 def search_notes(
     query: str
-) -> list[dict]:
+) -> dict[str, list[dict]]:
 
     notes = storage.search_notes(query)
 
-    return [
-        note.model_dump(mode="json")
-        for note in notes
-    ]
+    return {
+        "notes": [
+            note.model_dump(mode="json")
+            for note in notes
+        ]
+    }
