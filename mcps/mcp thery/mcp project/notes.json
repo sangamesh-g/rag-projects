@@ -82,5 +82,12 @@
     "content": "This is a note created via MCP!",
     "created_at": "2026-06-12T15:59:18.277601",
     "updated_at": "2026-06-12T15:59:18.277601"
+  },
+  {
+    "id": "755ccbcf-cb84-4332-a069-084054a3c6ff",
+    "title": "SDK MCP Note",
+    "content": "Created using MCP SDK client",
+    "created_at": "2026-06-13T19:54:43.595199",
+    "updated_at": "2026-06-13T19:54:43.595199"
   }
 ]
