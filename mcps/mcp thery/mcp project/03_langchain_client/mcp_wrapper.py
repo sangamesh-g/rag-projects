@@ -59,7 +59,7 @@ class MCPClientWrapper:
 
         import json
         self.capabilities = await self.session.initialize()
-        print(f"MCP Capabilities : {json.dumps(self.capabilities.model_dump(), indent=2)}")
+        # print(f"MCP Capabilities : {json.dumps(self.capabilities.model_dump(), indent=2)}")
 
         print("Connected to MCP server")
 

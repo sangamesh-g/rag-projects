@@ -34,12 +34,15 @@ class NotesAgent:
 
         llm = ChatOllama(
             model="qwen2.5:3b",
-            temperature=0.7
+            temperature=0.7,
+            timeout=300,
+            keep_alive=True#  # keep model loaded in memory between requests
+            # can keep time "0" or "5ms"."o" is equals to "false"
         )
 
         self.agent = create_agent(
-            llm,
-            tools
+            model=llm,
+            tools=tools
         )
 
     async def invoke(
