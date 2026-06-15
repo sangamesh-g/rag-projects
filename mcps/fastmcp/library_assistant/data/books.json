@@ -1,0 +1,72 @@
+[
+  {
+    "id": "book-001",
+    "title": "Atomic Habits",
+    "author": "James Clear",
+    "genre": "Self-Help",
+    "rating": 5
+  },
+  {
+    "id": "book-002",
+    "title": "Deep Work",
+    "author": "Cal Newport",
+    "genre": "Productivity",
+    "rating": 5
+  },
+  {
+    "id": "book-003",
+    "title": "Clean Code",
+    "author": "Robert C. Martin",
+    "genre": "Programming",
+    "rating": 5
+  },
+  {
+    "id": "book-004",
+    "title": "The Pragmatic Programmer",
+    "author": "Andrew Hunt",
+    "genre": "Programming",
+    "rating": 5
+  },
+  {
+    "id": "book-005",
+    "title": "The Psychology of Money",
+    "author": "Morgan Housel",
+    "genre": "Finance",
+    "rating": 5
+  },
+  {
+    "id": "book-006",
+    "title": "1984",
+    "author": "George Orwell",
+    "genre": "Fiction",
+    "rating": 4
+  },
+  {
+    "id": "book-007",
+    "title": "Sapiens",
+    "author": "Yuval Noah Harari",
+    "genre": "History",
+    "rating": 5
+  },
+  {
+    "id": "book-008",
+    "title": "The Alchemist",
+    "author": "Paulo Coelho",
+    "genre": "Fiction",
+    "rating": 4
+  },
+  {
+    "id": "book-009",
+    "title": "Thinking, Fast and Slow",
+    "author": "Daniel Kahneman",
+    "genre": "Psychology",
+    "rating": 5
+  },
+  {
+    "id": "book-010",
+    "title": "Rich Dad Poor Dad",
+    "author": "Robert Kiyosaki",
+    "genre": "Finance",
+    "rating": 4
+  }
+]
