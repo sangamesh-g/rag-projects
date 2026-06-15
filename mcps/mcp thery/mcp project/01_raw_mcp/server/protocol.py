@@ -142,7 +142,12 @@ class MCPDispatcher:
             request_id,
             {
                 "server_name": "notes-mcp-server",
-                "version": "1.0.0"
+                "version": "1.0.0",
+
+                "capabilities": {
+                "tools": {},
+                "resources": {}
+            }
             }
         )
     

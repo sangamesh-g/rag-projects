@@ -1,6 +1,6 @@
 from langchain_ollama import ChatOllama
 
-from langgraph.prebuilt import create_react_agent
+from langchain.agents import create_agent
 
 from mcp_wrapper import MCPClientWrapper
 
@@ -15,14 +15,29 @@ class NotesAgent:
 
     async def initialize(self):
 
-        tools = await self.mcp_client.get_langchain_tools()
+        tools = []
+
+        if self.mcp_client.capabilities.capabilities.tools:
+            tools.extend(
+                await self.mcp_client.get_langchain_tools()
+            )
+
+        if self.mcp_client.capabilities.capabilities.resources:
+            tools.extend(
+                await self.mcp_client.get_langchain_resource_tools()
+            )
+
+        if self.mcp_client.capabilities.capabilities.prompts:
+            tools.extend(
+                await self.mcp_client.get_langchain_prompt_tools()
+            )
 
         llm = ChatOllama(
             model="qwen2.5:3b",
             temperature=0.7
         )
 
-        self.agent = create_react_agent(
+        self.agent = create_agent(
             llm,
             tools
         )

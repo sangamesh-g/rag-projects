@@ -6,15 +6,24 @@ async def list_prompts():
     return [
         types.Prompt(
             name="summarize_notes",
-            description="Summarize all notes"
+            description="Summarize all notes",
+            arguments=[]
         ),
         types.Prompt(
             name="study_notes",
-            description="Create study material from notes"
+            description="Create study material from notes",
+            arguments=[
+                types.PromptArgument(
+                    name="topic",
+                    description="Topic to study",
+                    required=True
+                )
+            ]
         ),
         types.Prompt(
             name="daily_review",
-            description="Review today's notes"
+            description="Review today's notes",
+            arguments=[]
         )
     ]
 
