@@ -9,4 +9,7 @@ from app import create_server
 
 if __name__ == "__main__":
     mcp = create_server()
-    mcp.run()
+    # mcp.run(transport="stdio")
+    # mcp.run(transport="stdio")
+    mcp.run(transport="http", host="localhost", port=5000,path="/")
+    #streamable http
